@@ -9,6 +9,11 @@ if not logging.getLogger().hasHandlers():
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
         stream=sys.stdout
     )
+
+logging.getLogger("requests").setLevel(logging.WARNING)
+logging.getLogger("urllib3").setLevel(logging.WARNING)
+logging.getLogger("azure").setLevel(logging.WARNING)
+
 logger = logging.getLogger(__name__)
 
 def get_github_headers():
