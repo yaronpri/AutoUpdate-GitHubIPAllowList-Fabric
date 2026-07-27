@@ -19,16 +19,21 @@ Based on scheduled interval the docker container will perform:
 ### Prerequisites
 
 - Azure subscription with Microsoft.Network register
+
 ```
 az provider register --namespace Microsoft.Network
 ```
+
 - Create service principal in same Azure subscription (grab the tenant id, client id, client secret) and assign 'reader' permission to Azure subscription.
-```
-In case hosting this solution on Azure, you can leverage Azure Managed Identity, 
-just assign managed identity to your Azure service, give it a 'reader' role on your Azure subscription. 
-If it's a user managed identity, you can pass the client id as AZURE_CLIENT_ID. 
-When using managed identity (user or system) you don't need to pass AZURE_TENANT_ID, AZURE_CLIENT_SECRET
-```
+
+> In case hosting this solution on Azure, you can leverage Azure Managed Identity,
+> just assign managed identity to your Azure service, give it a 'reader' role on your Azure subscription.
+> - If using **user managed identity**:
+>   - You need the client id as AZURE_CLIENT_ID
+>   - You don't need to pass AZURE_TENANT_ID, AZURE_CLIENT_SECRET
+> - When using **system managed identity** 
+>   - You don't need to pass AZURE_CLIENT_IDm AZURE_TENANT_ID, AZURE_CLIENT_SECRET
+
 - GitHub PAT which has the following scope for your GitHub Enterprise Cloud: ```admin:enterprise, read:org```
 - IMPROTANT: The outbound IP where you run the solution need to be added to IP allow list of your GitHub Enterprise Cloud instance
 
