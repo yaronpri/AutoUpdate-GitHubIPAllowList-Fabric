@@ -226,7 +226,7 @@ def update_github_ip_allowlist(filtered_ips, enterprise_slug, tag_prefix, execut
     
     our_entries = []
     for entry in current_entries:
-      if (entry["name"] and entry["name"].startswith(tag_prefix)):
+      if (entry["name"] and entry["name"].startswith(f"{tag_prefix}-")):
         entry["allowListValue"] = entry["allowListValue"].strip()
         our_entries.append(entry)
 
